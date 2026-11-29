@@ -7,8 +7,18 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "node --test server/index.test.js",
+    "test:e2e": "playwright test",
     "preview": "vite preview",
-    "server": "node server/index.js"
+    "server": "node --env-file-if-exists=.env server/index.js",
+    "admin:promote": "node --env-file-if-exists=.env server/promote-admin.js",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "db:migrate": "node server/migrate-cli.js",
+    "backup:db": "node --env-file-if-exists=.env scripts/backup-db.mjs",
+    "restore:db": "node --env-file-if-exists=.env scripts/restore-db.mjs",
+    "check:backup": "node scripts/check-backup.mjs",
+    "check:prelaunch": "node scripts/prelaunch-check.mjs",
+    "check:firmware": "node scripts/check-firmware.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -23,6 +33,7 @@
     "recharts": "^3.11.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
